@@ -6,6 +6,10 @@
 
 <p align="center">View MongoDB collections and documents in your browser.</p>
 
+<p align="center">
+  <img src="docs/mongo-explorer.png" width="780px" alt="Mongo Explorer showing a filtered, sorted list of orders with one document open beside it" />
+</p>
+
 Mongo Explorer lists the collections of a database, lets you filter, sort and page through their documents, and opens any document in full. It only reads; it never changes data.
 
 There are two ways to use it: from the command line, or mounted inside a NestJS application.
