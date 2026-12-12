@@ -1,0 +1,26 @@
+{
+  "name": "mongo-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A drop-in MongoDB browser you mount on a route of your own API, or a CLI to get started quickly.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @mongo-explorer/ui && npm run build -w @mongo-explorer/core && npm run build -w @mongo-explorer/nestjs && npm run build -w @mongo-explorer/cli",
+    "pretypecheck": "npm run build",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "pretest": "npm run build",
+    "test": "npm run test --workspaces --if-present",
+    "dev:ui": "npm run dev -w @mongo-explorer/ui",
+    "cli": "node packages/cli/dist/cli.js",
+    "release": "node scripts/release.mjs",
+    "example:db": "npm run db:up -w nestjs-api-example",
+    "example": "npm run build && npm run build -w nestjs-api-example && npm run start -w nestjs-api-example"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

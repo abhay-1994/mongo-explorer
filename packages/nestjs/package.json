@@ -1,0 +1,51 @@
+{
+  "name": "@mongo-explorer/nestjs",
+  "version": "0.1.0",
+  "description": "Mount the Mongo Explorer web UI on a route of a NestJS application.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mongo-explorer/core": "^0.1.0",
+    "@mongo-explorer/ui": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@nestjs/common": ">=10.0.0",
+    "@nestjs/core": ">=10.0.0",
+    "mongodb": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "mongodb": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/mongoose": "^12.0.2",
+    "@nestjs/platform-express": "^12.6.3",
+    "@types/node": "^26.6.12",
+    "mongodb": "^7.10.0",
+    "mongodb-memory-server": "^12.0.0",
+    "mongoose": "^9.13.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

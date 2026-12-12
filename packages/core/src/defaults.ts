@@ -1,0 +1,3 @@
+export const DEFAULT_PAGE_SIZE = 25;
+export const DEFAULT_MAX_PAGE_SIZE = 100;
+export const DEFAULT_QUERY_TIMEOUT_MS = 5000;

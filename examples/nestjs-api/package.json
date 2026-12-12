@@ -1,0 +1,29 @@
+{
+  "name": "nestjs-api-example",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Example NestJS + Mongoose API with Mongo Explorer mounted at /mongo-explorer.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@mongo-explorer/nestjs": "*",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/mongoose": "^12.0.2",
+    "@nestjs/platform-express": "^12.6.3",
+    "mongoose": "^9.13.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

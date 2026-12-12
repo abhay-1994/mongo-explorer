@@ -1,0 +1,44 @@
+/*
+ * Palettes other than the default one. A palette is selected by
+ * <html data-palette="…"> and overrides the colors declared in styles.css,
+ * nothing else: the design itself is the same in every theme. Each palette
+ * holds a light and a dark side, which the picker offers as two themes
+ * ("Light Pastel", "Dark Pastel").
+ */
+
+/*
+ * Pastel: cream paper inside oat-colored chrome, cocoa ink instead of
+ * black, and rules drawn in a sandy peach. Filled blocks are true pastels
+ * (peach for what is selected, rose for the one primary action) and carry the
+ * ink as their text. Colored text uses the deeper companion of each pastel on
+ * the light scheme, so it stays readable, and the pastel itself on the dark
+ * scheme, a warm cocoa rather than a gray.
+ */
+:root[data-palette='pastel'] {
+  --bg: light-dark(#fef9f1, #2a2325);
+  --surface: light-dark(#f8ede0, #231d1f);
+  --hover: light-dark(rgb(226 138 104 / 0.12), rgb(246 190 165 / 0.08));
+  --border: light-dark(rgb(170 122 100 / 0.36), rgb(240 214 198 / 0.16));
+  --border-soft: light-dark(rgb(170 122 100 / 0.22), rgb(240 214 198 / 0.09));
+  --text: light-dark(#46393d, #f3e8dd);
+  --muted: light-dark(rgb(70 57 61 / 0.75), rgb(243 232 221 / 0.62));
+  --accent: light-dark(#b34d66, #f4b3c2);
+  --accent-fill: light-dark(#f3b2bf, #f2aebb);
+  --accent-fill-hover: light-dark(#efa0b0, #f6c0ca);
+  --accent-fill-text: light-dark(#46393d, #2a2325);
+  --block: light-dark(#f9cbb5, #f6c6ad);
+  --block-text: light-dark(#46393d, #2a2325);
+  --selected: light-dark(rgb(249 203 181 / 0.42), rgb(246 198 173 / 0.16));
+  --danger: light-dark(#c0455a, #f59aa5);
+  --danger-soft: light-dark(#fbe3e2, rgb(245 154 165 / 0.14));
+  --shadow-color: light-dark(rgb(120 80 60 / 0.16), rgb(0 0 0 / 0.45));
+
+  /* Sage, plum, apricot, lavender, teal, periwinkle, butter. */
+  --c-key: light-dark(#4a7a59, #a9d6b4);
+  --c-string: light-dark(#96568f, #ddb0e3);
+  --c-number: light-dark(#ad5a24, #f6c191);
+  --c-boolean: light-dark(#7460bc, #c3b5f2);
+  --c-object-id: light-dark(#3a7880, #97d3d1);
+  --c-date: light-dark(#5572b5, #a8c5f2);
+  --c-special: light-dark(#8a6d1f, #ebd58f);
+}
