@@ -15,7 +15,7 @@ There are two ways to use it: from the command line, or mounted inside a NestJS 
 Give `mongo-explorer` a connection string and open the address it prints.
 
 ```sh
-mongo-explorer mongodb://localhost:27017/shop
+npx @mongo-explorer/cli mongodb://localhost:27017/shop
 ```
 
 ```

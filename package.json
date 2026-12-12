@@ -1,6 +1,6 @@
 {
   "name": "mongo-explorer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "A drop-in MongoDB browser you mount on a route of your own API, or a CLI to get started quickly.",
   "license": "MIT",
