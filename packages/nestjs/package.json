@@ -1,6 +1,6 @@
 {
   "name": "@mongo-explorer/nestjs",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Mount the Mongo Explorer web UI on a route of a NestJS application.",
   "license": "MIT",
   "type": "module",
@@ -21,8 +21,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@mongo-explorer/core": "^0.2.0",
-    "@mongo-explorer/ui": "^0.2.0"
+    "@mongo-explorer/core": "^0.3.0",
+    "@mongo-explorer/ui": "^0.3.0"
   },
   "peerDependencies": {
     "@nestjs/common": ">=10.0.0",

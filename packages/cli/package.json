@@ -1,6 +1,6 @@
 {
   "name": "@mongo-explorer/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Browse a MongoDB database in the browser: give the command a connection string and open the address it prints.",
   "license": "MIT",
   "type": "module",
@@ -19,8 +19,8 @@
     "node": ">=20.19"
   },
   "dependencies": {
-    "@mongo-explorer/core": "^0.2.0",
-    "@mongo-explorer/ui": "^0.2.0",
+    "@mongo-explorer/core": "^0.3.0",
+    "@mongo-explorer/ui": "^0.3.0",
     "mongodb": "^7.10.0"
   },
   "devDependencies": {

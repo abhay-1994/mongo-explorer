@@ -1,6 +1,6 @@
 {
   "name": "@mongo-explorer/core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The read-only Mongo Explorer service and its HTTP handler, independent of any web framework.",
   "license": "MIT",
   "type": "module",
