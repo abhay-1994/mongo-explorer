@@ -90,6 +90,7 @@ export function createExplorerHandler(deps: HandlerDeps) {
 
   const routeApi = (segments: string[], query: URLSearchParams): Promise<unknown> => {
     const [resource, name, action] = segments;
+    if (resource === 'storage' && segments.length === 1) return service.storage();
     if (resource === 'meta' && segments.length === 1) return service.meta();
     if (resource === 'collections' && segments.length === 1) return service.listCollections();
     if (resource === 'collections' && name && segments.length === 3) {

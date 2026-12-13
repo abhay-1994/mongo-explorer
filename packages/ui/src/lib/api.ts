@@ -6,7 +6,19 @@ export interface Meta {
   limits: { maxPageSize: number; defaultPageSize: number };
 }
 
+export interface CollectionSize {
+  data: number;
+  allocated: number;
+  indexes: number;
+  total: number;
+}
+
+export interface StorageReport {
+  collections: { name: string; size: CollectionSize | null }[];
+}
+
 export interface CollectionSummary {
+  size?: CollectionSize | null;
   name: string;
   type: 'collection' | 'view' | 'timeseries' | (string & {});
   /** Estimated; null when the server cannot tell cheaply. */
@@ -90,6 +102,8 @@ async function get<T>(path: string, params: Record<string, string | undefined>, 
 const collectionPath = (name: string, action: string) => `collections/${encodeURIComponent(name)}/${action}`;
 
 export const api = {
+  storage: (signal?: AbortSignal) => get<StorageReport>('storage', {}, signal),
+
   meta: (signal?: AbortSignal) => get<Meta>('meta', {}, signal),
 
   collections: (signal?: AbortSignal) => get<{ collections: CollectionSummary[] }>('collections', {}, signal),

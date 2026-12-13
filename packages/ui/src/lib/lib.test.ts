@@ -4,6 +4,11 @@ import { formatBytes } from './format';
 import { expandShellHelpers, parseQueryText, parseSortText, sortTextFor } from './queryText';
 import { buildHash, collectionRoute, parseHash } from './route';
 
+it('keeps the storage page distinct from a collection named storage', () => {
+  expect(parseHash(buildHash({ name: 'storage' }))).toEqual({ name: 'storage' });
+  expect(parseHash('#/c/storage')).toEqual(collectionRoute('storage'));
+});
+
 suite('describe', () => {
   it.each([
     [{ $oid: '65a1b2c3d4e5f60718293a4b' }, 'objectId', "ObjectId('65a1b2c3d4e5f60718293a4b')"],

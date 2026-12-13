@@ -64,21 +64,48 @@ export class ExplorerService {
     };
   }
 
+  private async visibleCollections(db: DbLike): Promise<{ name: string; type: string }[]> {
+    const entries = await db.listCollections({}, { nameOnly: true, maxTimeMS: this.settings.queryTimeoutMs }).toArray();
+
+    return entries
+      .filter((entry) => this.isVisible(entry.name))
+      .map(({ name, type }) => ({ name, type: type ?? 'collection' }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  async storage() {
+    const { db } = await this.database();
+    const entries = await this.visibleCollections(db);
+    const stored = entries.filter(({ type }) => type !== 'view');
+    const collections = [];
+    // Limit concurrent $collStats requests on databases with many collections.
+    const batchSize = 8;
+    for (let i = 0; i < stored.length; i += batchSize) {
+      const batch = await Promise.all(
+        stored.slice(i, i + batchSize).map(async ({ name }) => {
+          const stats = await this.storageStats(db.collection(name));
+          if (!stats) return { name, size: null };
+          const { size, storageSize, totalIndexSize } = stats;
+          return {
+            name,
+            size: { data: size, allocated: storageSize, indexes: totalIndexSize, total: storageSize + totalIndexSize },
+          };
+        }),
+      );
+      collections.push(...batch);
+    }
+    return { collections };
+  }
+
   async listCollections(): Promise<{ collections: CollectionSummary[] }> {
     const { db } = await this.database();
-    const entries = await db
-      .listCollections({}, { nameOnly: true, maxTimeMS: this.settings.queryTimeoutMs })
-      .toArray();
-
-    const visible = entries
-      .filter((entry) => this.isVisible(entry.name))
-      .sort((a, b) => a.name.localeCompare(b.name));
-
+    const visible = await this.visibleCollections(db);
     const collections = await Promise.all(
-      visible.map(async (entry): Promise<CollectionSummary> => {
-        const type = entry.type ?? 'collection';
-        return { name: entry.name, type, count: type === 'view' ? null : await this.estimateCount(db, entry.name) };
-      }),
+      visible.map(async ({ name, type }) => ({
+        name,
+        type,
+        count: type === 'view' ? null : await this.estimateCount(db, name),
+      })),
     );
     return { collections };
   }
@@ -213,7 +240,14 @@ export class ExplorerService {
     } catch {
       return null;
     }
-    if (shards.length === 0) return null;
+    if (
+      !shards.length ||
+      shards.some(
+        ({ storageStats }) =>
+          storageStats?.storageSize == null || storageStats.totalIndexSize == null || storageStats.size == null,
+      )
+    )
+      return null;
 
     // A sharded collection reports one entry per shard.
     const sum = (field: string) => shards.reduce((total, shard) => total + Number(shard.storageStats?.[field] ?? 0), 0);

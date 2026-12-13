@@ -1,5 +1,5 @@
 import type { CollectionSummary, Meta } from '../lib/api';
-import { plural } from '../lib/format';
+import { formatBytes, formatCount, plural } from '../lib/format';
 import { buildHash, type CollectionRoute, type Navigate } from '../lib/route';
 import { DocumentsPanel } from './DocumentsPanel';
 import { IndexesPanel } from './IndexesPanel';
@@ -24,6 +24,12 @@ export function CollectionView({ route, navigate, meta, collections }: Collectio
           <h1 className="page-title">{route.collection}</h1>
           {summary && summary.type !== 'collection' && <span className="badge">{summary.type}</span>}
           {summary && summary.count !== null && <span className="page-count">about {plural(summary.count, 'document')}</span>}
+          {summary?.size && (
+            <a className="page-count table-size" href={buildHash({ name: 'storage' })}
+              title={`${formatCount(summary.size.total)} bytes including indexes · Open Storage`}>
+              {formatBytes(summary.size.total)}
+            </a>
+          )}
         </div>
         {!missing && (
           <nav className="tabs" aria-label="Collection sections">

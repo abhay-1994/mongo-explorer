@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { Storage } from './components/Storage';
+import { useEffect, useMemo } from 'react';
 import { CollectionView } from './components/CollectionView';
 import { ErrorNotice, Notice } from './components/Notice';
 import { Overview } from './components/Overview';
@@ -10,7 +11,21 @@ import { useAsync } from './lib/useAsync';
 export function App() {
   const [route, navigate] = useRoute();
   const meta = useAsync((signal) => api.meta(signal), 'meta');
-  const collections = useAsync(async (signal) => (await api.collections(signal)).collections, 'collections');
+  const catalog = useAsync(async (signal) => (await api.collections(signal)).collections, 'collections');
+
+  const storage = useAsync((signal) => api.storage(signal), 'storage');
+  const data = useMemo(() => {
+    const sizes = new Map(storage.data?.collections.map(({ name, size }) => [name, size]));
+    return catalog.data?.map((collection) => ({ ...collection, size: sizes.get(collection.name) }));
+  }, [catalog.data, storage.data]);
+  const collections = {
+    ...catalog,
+    data,
+    reload: () => {
+      catalog.reload();
+      storage.reload();
+    },
+  };
 
   const pageName = route.name === 'collection' ? route.collection : meta.data?.database;
   useEffect(() => {
@@ -36,7 +51,9 @@ export function App() {
     <div className="app">
       <Sidebar meta={meta.data} collections={collections} route={route} />
       <main className="main">
-        {route.name === 'home' ? (
+        {route.name === 'storage' ? (
+          <Storage database={meta.data.database} storage={storage} onRefresh={collections.reload} />
+        ) : route.name === 'home' ? (
           <Overview meta={meta.data} collections={collections} />
         ) : (
           // Keyed by collection so that nothing of one collection lingers while the next one loads.

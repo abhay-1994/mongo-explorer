@@ -1,4 +1,3 @@
-import { useState } from 'react';
 // The mango emoji of OpenMoji (openmoji.org), licensed CC BY-SA 4.0.
 import mango from '../assets/mango.svg';
 import type { CollectionSummary, Meta } from '../lib/api';
@@ -15,10 +14,6 @@ interface SidebarProps {
 }
 
 export function Sidebar({ meta, collections, route }: SidebarProps) {
-  const [search, setSearch] = useState('');
-  const all = collections.data ?? [];
-  const needle = search.trim().toLowerCase();
-  const shown = needle ? all.filter((collection) => collection.name.toLowerCase().includes(needle)) : all;
   const current = route.name === 'collection' ? route.collection : null;
 
   return (
@@ -35,16 +30,16 @@ export function Sidebar({ meta, collections, route }: SidebarProps) {
         <span className="sidebar-database-name">{meta.database}</span>
       </a>
 
-      <div className="sidebar-search">
-        <Icon name="search" />
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Find a collection"
-          aria-label="Find a collection"
-          spellCheck={false}
-        />
+      <a
+        className={`sidebar-item storage-link${route.name === 'storage' ? ' is-active' : ''}`}
+        href={buildHash({ name: 'storage' })}
+        aria-current={route.name === 'storage' ? 'page' : undefined}
+      >
+        <Icon name="storage" /> Storage
+      </a>
+
+      <div className="sidebar-collections">
+        <h2 id="collections-heading">Collections</h2>
         <button
           type="button"
           className="icon-button"
@@ -56,13 +51,11 @@ export function Sidebar({ meta, collections, route }: SidebarProps) {
         </button>
       </div>
 
-      <nav className="sidebar-list" aria-label="Collections">
+      <nav className="sidebar-list" aria-labelledby="collections-heading">
         {collections.error && <p className="sidebar-empty">Could not load collections: {collections.error.message}</p>}
         {!collections.error && !collections.data && <p className="sidebar-empty">Loading…</p>}
-        {collections.data && shown.length === 0 && (
-          <p className="sidebar-empty">{needle ? `No collection matches "${search.trim()}".` : 'No collections.'}</p>
-        )}
-        {shown.map((collection) => (
+        {collections.data?.length === 0 && <p className="sidebar-empty">No collections.</p>}
+        {collections.data?.map((collection) => (
           <a
             key={collection.name}
             className={`sidebar-item${collection.name === current ? ' is-active' : ''}`}

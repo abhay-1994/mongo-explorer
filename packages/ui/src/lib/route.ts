@@ -19,7 +19,7 @@ export interface CollectionRoute {
   doc: string | null;
 }
 
-export type Route = { name: 'home' } | CollectionRoute;
+export type Route = { name: 'home' } | { name: 'storage' } | CollectionRoute;
 
 export const collectionRoute = (collection: string, overrides: Partial<CollectionRoute> = {}): CollectionRoute => ({
   name: 'collection',
@@ -47,6 +47,7 @@ const positiveInteger = (text: string | null): number | null => {
 export function parseHash(hash: string): Route {
   const [path = '', search = ''] = hash.replace(/^#/, '').split(/\?(.*)/s);
   const segments = path.split('/').filter(Boolean);
+  if (path === '/storage') return { name: 'storage' };
   if (segments[0] !== 'c' || segments[1] === undefined) return { name: 'home' };
 
   let collection: string;
@@ -68,6 +69,7 @@ export function parseHash(hash: string): Route {
 }
 
 export function buildHash(route: Route): string {
+  if (route.name === 'storage') return '#/storage';
   if (route.name === 'home') return '#/';
   const params = new URLSearchParams();
   if (route.tab !== 'documents') params.set('tab', route.tab);

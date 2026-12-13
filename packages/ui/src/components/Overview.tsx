@@ -1,5 +1,5 @@
 import type { CollectionSummary, Meta } from '../lib/api';
-import { formatCount, plural } from '../lib/format';
+import { formatBytes, formatCount, plural } from '../lib/format';
 import { buildHash, collectionRoute } from '../lib/route';
 import type { AsyncState } from '../lib/useAsync';
 import { ErrorNotice, Notice } from './Notice';
@@ -38,6 +38,7 @@ export function Overview({ meta, collections }: { meta: Meta; collections: Async
                   <th>Collection</th>
                   <th>Type</th>
                   <th className="is-numeric">Documents</th>
+                  <th className="is-numeric">Storage</th>
                 </tr>
               </thead>
               <tbody>
@@ -50,6 +51,14 @@ export function Overview({ meta, collections }: { meta: Meta; collections: Async
                     </td>
                     <td className="is-muted">{collection.type}</td>
                     <td className="is-numeric">{collection.count === null ? '–' : formatCount(collection.count)}</td>
+                    <td className="is-numeric">
+                      {collection.size ? (
+                        <a className="table-link" href={buildHash({ name: 'storage' })}
+                          title={`${formatCount(collection.size.total)} bytes · Open Storage`}>
+                          {formatBytes(collection.size.total)}
+                        </a>
+                      ) : '–'}
+                    </td>
                   </tr>
                 ))}
               </tbody>

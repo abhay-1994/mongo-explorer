@@ -66,6 +66,12 @@ With no options it finds the connection registered by `MongooseModule.forRoot()`
 
 It works with NestJS 10, 11 and 12 on the Express adapter. [examples/nestjs-api](examples/nestjs-api) is a complete application with the explorer mounted.
 
+## Storage
+
+Open **Storage** in the sidebar or select a size on the collection list. Sort collections by size, compare their shares of the total, or select **Show bytes** for exact values.
+
+Totals include allocated data space and indexes for visible collections with available MongoDB `$collStats` results. Uncompressed document size is shown separately. Views have no storage of their own. Collections with unavailable statistics are listed separately and excluded from totals.
+
 ## Development
 
 The packages are not published to npm yet, so for now both ways run from this repository.

@@ -160,6 +160,18 @@ describe('collections', () => {
     ]);
   });
 
+  it('measures visible storage without counting views or excluded collections', async () => {
+    const base = await start({ excludeCollections: ['sessions'] });
+    const { body } = await getJson(`${base}/api/storage`);
+    expect(body.collections.map((entry: any) => entry.name)).toEqual(['types', 'users']);
+    for (const { size } of body.collections) {
+      expect(size.data).toBeGreaterThan(0);
+      expect(size.allocated).toBeGreaterThanOrEqual(0);
+      expect(size.indexes).toBeGreaterThanOrEqual(0);
+      expect(size.total).toBe(size.allocated + size.indexes);
+    }
+  });
+
   it('treats hidden collections as missing everywhere', async () => {
     const base = await start({ includeCollections: [/^u/g], excludeCollections: [] });
     const { body } = await getJson(`${base}/api/collections`);
